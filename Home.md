@@ -13,6 +13,7 @@ The Unit of Work (UoW) Transaction Orchestrator is a comprehensive framework tha
 - **Risk Assessment**: Dynamic risk scoring with approval triggers for high-risk transactions
 - **OpenTelemetry Tracing**: Distributed tracing with OTel-compatible export for APM tools (Datadog, New Relic, Honeycomb)
 - **Comprehensive Audit**: Full transaction timeline with phase execution metrics and governor limit tracking
+- **Record Audit Activity**: Record-page component linking any business record to the transactions and work items that touched it
 - **Data Masking**: Configuration-driven PII masking with multiple strategies
 - **Security Enforcement**: CRUD/FLS validation with ENFORCED and PERMISSIVE modes
 

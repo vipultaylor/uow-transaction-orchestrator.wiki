@@ -47,10 +47,10 @@ Install packages using Salesforce CLI.
 
 ```bash
 # Install core package
-sf package install --package 04tJ5000000HHajIAG --wait 10 --no-prompt
+sf package install --package 04tJ5000000HHprIAG --wait 10 --no-prompt
 
 # Or with specific version
-sf package install --package uow-core@1.0.0-1 --wait 10 --no-prompt
+sf package install --package uow-core@1.0.1-1 --wait 10 --no-prompt
 ```
 
 **Wait for installation to complete** (typically 2-5 minutes).
@@ -59,7 +59,7 @@ sf package install --package uow-core@1.0.0-1 --wait 10 --no-prompt
 
 ```bash
 # Install audit package
-sf package install --package 04tJ5000000HHaoIAG --wait 10 --no-prompt
+sf package install --package 04tJ5000000HHpwIAG --wait 10 --no-prompt
 ```
 
 #### Step 3: Verify Installation
@@ -73,8 +73,8 @@ sf package installed list
 ```
 Package Name              Version    Subscriber Package Version Id
 ────────────────────────  ─────────  ──────────────────────────────
-UoW Core                  1.0.0.1    04tJ5000000HHajIAG
-UoW Audit                 1.0.0.1    04tJ5000000HHaoIAG
+UoW Core                  1.0.1.1    04tJ5000000HHprIAG
+UoW Audit                 1.0.1.1    04tJ5000000HHpwIAG
 ```
 
 ---
@@ -294,8 +294,8 @@ sf package installed list
 
 ```bash
 # Uninstall in reverse order
-sf package uninstall --package 04tJ5000000HHaoIAG --wait 10  # uow-audit
-sf package uninstall --package 04tJ5000000HHajIAG --wait 10  # uow-core
+sf package uninstall --package 04tJ5000000HHpwIAG --wait 10  # uow-audit
+sf package uninstall --package 04tJ5000000HHprIAG --wait 10  # uow-core
 ```
 
 ---
