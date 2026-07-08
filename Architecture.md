@@ -1,6 +1,6 @@
 The UoW Transaction Orchestrator implements the **Unit of Work pattern** with enterprise-grade extensions for governance, observability, and extensibility. This document provides a comprehensive overview of the framework architecture.
 
-![UoW Transaction Orchestrator - Architecture Overview](images/uow-architecture-overview.svg)
+![UoW Transaction Orchestrator - Architecture Overview](https://raw.githubusercontent.com/wiki/vipultaylor/uow-transaction-orchestrator/images/uow-architecture-overview.svg)
 
 ---
 
@@ -53,7 +53,7 @@ The UoW Transaction Orchestrator implements the **Unit of Work pattern** with en
 
 ### Transaction Lifecycle
 
-![Transaction Lifecycle Flow](images/transaction-lifecycle-flow.svg)
+![Transaction Lifecycle Flow](https://raw.githubusercontent.com/wiki/vipultaylor/uow-transaction-orchestrator/images/transaction-lifecycle-flow.svg)
 
 ### Phase Architecture
 
@@ -110,7 +110,7 @@ Used by `UoWTracer` for detailed observability (~37 phases):
 
 ### Work Types
 
-![Work Types](images/work-type-legend.svg)
+![Work Types](https://raw.githubusercontent.com/wiki/vipultaylor/uow-transaction-orchestrator/images/work-type-legend.svg)
 
 ---
 
@@ -278,7 +278,7 @@ Other metadata types (objects, customMetadata, permissionsets, etc.) remain **fl
 
 ### Package Dependency Graph
 
-![Package Architecture](images/package-architecture.svg)
+![Package Architecture](https://raw.githubusercontent.com/wiki/vipultaylor/uow-transaction-orchestrator/images/package-architecture.svg)
 
 ### Package Contents
 
@@ -400,9 +400,9 @@ public UoWFeatureSettings getFeatureSettings() {
 
 ### Async Execution Flow
 
-![Async Transaction Hierarchy](images/async-parent-child-flow.svg)
+![Async Transaction Hierarchy](https://raw.githubusercontent.com/wiki/vipultaylor/uow-transaction-orchestrator/images/async-parent-child-flow.svg)
 
-> ![Related Transactions UI](images/screenshots/related-transactions-hierarchy.png)
+> ![Related Transactions UI](https://raw.githubusercontent.com/wiki/vipultaylor/uow-transaction-orchestrator/images/screenshots/related-transactions-hierarchy.png)
 > *The Related Transactions tab in the Audit UI shows the actual parent-child hierarchy, matching the async execution flow above.*
 
 The framework uses **early async detection** to prevent duplicate policy/risk/plugin execution.

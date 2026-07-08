@@ -63,7 +63,7 @@ if (result.isSuccess()) {
 
 ### Work Items
 
-![Work Types](images/work-type-legend.svg)
+![Work Types](https://raw.githubusercontent.com/wiki/vipultaylor/uow-transaction-orchestrator/images/work-type-legend.svg)
 
 The framework supports multiple work types:
 - **DML Operations**: INSERT, UPSERT, UPDATE, DELETE, UNDELETE
@@ -75,7 +75,7 @@ The framework supports multiple work types:
 
 ### Execution Lifecycle
 
-![Transaction Lifecycle Flow](images/transaction-lifecycle-flow.svg)
+![Transaction Lifecycle Flow](https://raw.githubusercontent.com/wiki/vipultaylor/uow-transaction-orchestrator/images/transaction-lifecycle-flow.svg)
 
 Transactions execute in phases:
 1. **POLICY_ACTIONS**: Policy evaluation and data masking
@@ -112,7 +112,7 @@ Risk levels trigger different actions:
 
 ## Package Architecture
 
-![Package Architecture](images/package-architecture.svg)
+![Package Architecture](https://raw.githubusercontent.com/wiki/vipultaylor/uow-transaction-orchestrator/images/package-architecture.svg)
 
 The framework is distributed as 3 unlocked packages:
 
