@@ -431,6 +431,40 @@ DML Batch Size: 100
 
 **Effect:** Contact DML uses custom strategy with 100-record batches.
 
+### Audit Sampling (per object)
+
+Control how many records are captured in work item snapshots — and therefore how many appear in the
+[Record Audit Activity](Audit-System#record-audit-activity) reverse lookup — per SObject type.
+
+| Field | Type | Description | Default |
+|-------|------|-------------|---------|
+| **Audit Sample Size** | Number | Max records captured per work item snapshot | `5` |
+| **Audit Sample Strategy** | Picklist | Which records to capture | `FIRST_N` |
+
+**Audit Sample Strategy Values:**
+
+| Value | Description |
+|-------|-------------|
+| **FIRST_N** | First N records (default) |
+| **LAST_N** | Last N records |
+| **RANDOM** | Random sample of N records |
+| **NONE** | **No record capture** — disables snapshots *and* the record-index reverse lookup for this object |
+
+> **Note:** Failed records are always prioritised in the sample (error-priority), **except** when the
+> strategy is `NONE`, which captures nothing at all. `NONE` is the per-object off-switch for record
+> capture; it also empties the Work Item snapshot viewers for that object.
+
+### Example: Disable record capture for a high-volume object
+
+```
+Label: Ledger Entry - No Capture
+SObject API Name: LedgerEntry__c
+Audit Sample Strategy: NONE
+```
+
+**Effect:** `LedgerEntry__c` DML is still audited at the transaction/work-item level, but no per-record
+snapshots or reverse-lookup index rows are created — keeping storage flat for very high-volume objects.
+
 ---
 
 ## UoWPluginSetting__mdt

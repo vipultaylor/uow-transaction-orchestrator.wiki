@@ -10,6 +10,7 @@ The UoW Audit Package provides comprehensive audit trail capabilities for transa
   - [Governor Limits Tracking](#governor-limits-tracking)
   - [Configuration Snapshot](#configuration-snapshot)
   - [Work Item Snapshots](#work-item-snapshots)
+  - [Record Audit Activity](#record-audit-activity)
   - [Origin Source Metadata](#origin-source-metadata)
   - [Error Tracking](#error-tracking)
   - [Messages Console](#messages-console)
@@ -241,9 +242,53 @@ This complete tracking ensures:
 - **Error Display**: Inline error context for failures
 
 **Sampling for High Volume:**
-- Configurable sampling for large operations
+- Configurable sampling for large operations (`AuditSampleSize__c` / `AuditSampleStrategy__c` on `UoWObjectSetting__mdt`)
 - Shows "X sampled of Y total" indicator
 - Preserves representative data without storage bloat
+- Set `AuditSampleStrategy__c = NONE` to disable record capture entirely for an object
+
+---
+
+### Record Audit Activity
+
+Navigate **directly from a business record** (Account, Contact, any custom object) to the UoW audit
+transactions and work items that touched it — no manual searching of the audit objects.
+
+> Add the **UoW: Record Audit Activity** Lightning component to any object's record page in the
+> Lightning App Builder. It renders inline and always-visible (no quick action / modal).
+
+**How it works — the reverse-lookup index:**
+
+Record Ids live only inside the `UoWAuditWorkItem__c.Snapshot__c` long text area, which **cannot be
+filtered in SOQL**. To make a record → work item lookup queryable, the framework materialises a
+lightweight index object, **`UoWAuditRecordIndex__c`** — one row per sampled record Id — written
+alongside the work items:
+
+```
+UoWAuditTransaction__c → UoWAuditWorkItem__c → UoWAuditRecordIndex__c
+                                                (indexed RecordId__c)
+```
+
+- The component (`uowRecordAuditActivity`, backed by `UoWAuditRecordAuditTrailController`) queries the
+  index by the host `recordId` and displays the results **grouped by transaction, most-recent-first**,
+  with the work items that touched the record nested underneath.
+- Direct links open the full **Transaction** (complete timeline) and each **Work Item** (snapshot).
+- Reverse indexing is **intrinsic to sampling**: every sampled record always gets an index row, so
+  behaviour is consistent. `UoWAuditWorkItem__c.RecordIdSingle__c` is also populated for single-record
+  operations.
+
+**Enable / disable (per object):** indexing follows the audit sampling config on
+`UoWObjectSetting__mdt`. Reduce `AuditSampleSize__c` to cap storage, or set
+`AuditSampleStrategy__c = NONE` to turn record capture (and thus the reverse lookup) off for an object.
+See [Configuration Guide → Audit Sampling](Configuration-Guide#audit-sampling-per-object).
+
+**Limitations:**
+- Only **CUSTOM_OBJECT** storage mode is queryable; under BIG_OBJECT / NONE the component shows an empty state.
+- Only **sampled** records are indexed — for large bulk operations the component shows a subset (the
+  component footer notes this: *"Reflects records captured in the audit sample"*).
+- Snapshots may be masked, but the indexed `RecordId__c` is always the real Id, so navigation links are accurate.
+- Storage: index rows per transaction ≈ sample size × number of DML work items (bounded). Rows
+  cascade-delete with their parent transaction, so retention is unchanged.
 
 ---
 
@@ -913,6 +958,22 @@ UoWAuditEvent__e
 | **RequestOrigin__c** | Text | Stack trace origin |
 | **RequestStackTrace__c** | Long Text | Full stack trace |
 | **Snapshot__c** | Long Text | Record snapshot |
+| **RecordIdSingle__c** | Text(18) | Record Id when exactly one record was processed (convenience field) |
+
+### UoWAuditRecordIndex__c Fields
+
+Reverse-lookup index linking a business record to the work item that touched it — one row per sampled
+record. Master-detail child of `UoWAuditWorkItem__c` (cascade-deletes with its transaction). See
+[Record Audit Activity](#record-audit-activity).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| **Name** | AutoNumber | `RI-{0000000000}` |
+| **RecordId__c** | Text(18), External Id | The business record Id (indexed for reverse lookup) |
+| **AuditWorkItem__c** | Master-Detail | Work item that touched the record |
+| **SObjectType__c** | Text(80) | SObject API name (denormalized) |
+| **Operation__c** | Text(20) | DML operation, `_OP` suffix stripped (denormalized) |
+| **Timestamp__c** | DateTime | Work item completion time (denormalized, for ordering) |
 
 ### UoWEventPublishFailure__c Fields
 
